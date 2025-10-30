@@ -1,0 +1,64 @@
+<!-- 2. Using Bootstrap grid system, design a 3-column portfolio section. Onmobile 
+view, it should stack vertically. Add a custom CSS animation so that when the 
+section scrolls into view, each column fades in one by one. -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> Q2.Portfolio Section</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+   
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Portfolio Section -->
+  <section class="portfolio-section" id="portfolio">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4 col-sm-12">
+          <div class="portfolio-item">
+            <h3>Project One</h3>
+            <p>A brief description of project one.</p>
+          </div>
+        </div>
+        <div class="col-md-4 col-sm-12">
+          <div class="portfolio-item">
+            <h3>Project Two</h3>
+            <p>A brief description of project two.</p>
+          </div>
+        </div>
+        <div class="col-md-4 col-sm-12">
+          <div class="portfolio-item">
+            <h3>Project Three</h3>
+            <p>A brief description of project three.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bootstrap JS (optional) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Intersection Observer for scroll animation -->
+  <script>
+    const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target); // Trigger only once
+        }
+      });
+    }, { threshold: 0.2 });
+
+    portfolioItems.forEach(item => observer.observe(item));
+  </script>
+</body>
+</html>
